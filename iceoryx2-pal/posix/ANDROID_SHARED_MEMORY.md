@@ -42,3 +42,11 @@ adb shell 'IOX2_ANDROID_SHM_DIRECTORY=/data/local/tmp/iox2-test-shm /data/local/
 The shell paths above are test-only; applications use their own private storage.
 The existing Android mutex robustness/protocol stubs are not changed by this
 patch. Owner-death recovery requires separate platform work and validation.
+
+Validation on a physical Android arm64 phone included this standalone regression
+executable built against upstream main, followed by an iceoryx2 0.10.1 Zenoh
+tunnel test with Windows (25 request/reply pairs over Wi-Fi). An opt-in Visible
+Dave application integration also delivered local desktop IPC Play/Pause
+commands through embedded tunnels to the actual Android e_midi 0.2.0 player;
+both application logs confirmed playback progress and pause. This validates
+command delivery, not synchronized musical scheduling or owner-death recovery.
